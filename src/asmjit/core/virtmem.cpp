@@ -28,9 +28,9 @@
   #if defined(__APPLE__)
     #include <pthread.h>
     #include <TargetConditionals.h>
+    #include <libkern/OSCacheControl.h> // sys_icache_invalidate(), called on every Apple target.
     #if TARGET_OS_OSX
       #include <sys/utsname.h>
-      #include <libkern/OSCacheControl.h> // sys_icache_invalidate().
     #endif
     // Older SDK doesn't define `MAP_JIT`.
     #ifndef MAP_JIT
